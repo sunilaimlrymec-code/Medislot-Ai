@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: mcp-server
+  ai:
+    mcp:
+      server:
+        name: medislot-mcp
+        protocol: STATELESS
+        type: SYNC
+        streamable-http:
+          mcp-endpoint: /mcp
+        capabilities:
+          tool: true
+          resource: false
+          prompt: false
+          completion: false
+  cloud:
+    openfeign:
+      client:
+        config:
+          patientSession:
+            connectTimeout: 1000
+            readTimeout: 2000
+          mcpDoctor:
+            connectTimeout: 1500
+            readTimeout: 3000
+          mcpBilling:
+            connectTimeout: 1000
+            readTimeout: 2000
+          mcpAppointment:
+            connectTimeout: 1500
+            readTimeout: 3000
+
+server:
+  port: 8085
+  address: ${MCP_BIND_ADDRESS:127.0.0.1}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: false

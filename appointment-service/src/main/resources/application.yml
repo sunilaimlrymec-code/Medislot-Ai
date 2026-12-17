@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: appointment-service
+  kafka:
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enable.idempotence: true
+        max.block.ms: 5000
+        request.timeout.ms: 5000
+        delivery.timeout.ms: 10000
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  cloud:
+    openfeign:
+      client:
+        config:
+          appointmentIdentity:
+            connectTimeout: 1500
+            readTimeout: 3000
+          appointmentBilling:
+            connectTimeout: 1500
+            readTimeout: 3000
+          appointmentDoctor:
+            connectTimeout: 1500
+            readTimeout: 3000
+  datasource:
+    url: ${APPOINTMENT_DB_URL}
+    username: ${APPOINTMENT_DB_USERNAME}
+    password: ${APPOINTMENT_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 5000
+      validation-timeout: 2000
+      data-source-properties:
+        connectTimeout: 5000
+        socketTimeout: 30000
+        connectionTimeZone: UTC
+        forceConnectionTimeZoneToSession: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: false
+    clean-disabled: true
+
+medislot:
+  billing:
+    delivery-enabled: ${APPOINTMENT_BILLING_DELIVERY_ENABLED:false}
+    delivery-mode: ${MEDISLOT_BILLING_DELIVERY_MODE:rest}
+
+server:
+  port: 8083
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: false

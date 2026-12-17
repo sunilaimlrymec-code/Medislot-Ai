@@ -1,0 +1,35 @@
+# Maven outputs
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!**/.mvn/wrapper/maven-wrapper.jar
+application-local.yml
+application-local.yaml
+application-local.properties
+*.pem
+*.key
+*.p12
+*.jks
+*.dpapi
+*.log
+
+# IDE and OS metadata
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+
+# Local runtime data
+/mysql-data/
+/.local-kafka/

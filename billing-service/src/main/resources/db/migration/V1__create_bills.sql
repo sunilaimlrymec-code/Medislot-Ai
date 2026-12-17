@@ -1,0 +1,21 @@
+CREATE TABLE bills (
+    bill_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    invoice_number VARCHAR(50) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    appointment_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    patient_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    doctor_id CHAR(36) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    consultation_fee DECIMAL(12, 2) NOT NULL,
+    total_amount DECIMAL(12, 2) NOT NULL,
+    payment_status ENUM('PENDING', 'PAID', 'CANCELLED') NOT NULL DEFAULT 'PENDING',
+    created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    updated_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6) ON UPDATE CURRENT_TIMESTAMP(6),
+    paid_at DATETIME(6),
+    PRIMARY KEY (bill_id),
+    CONSTRAINT uq_bills_invoice_number UNIQUE (invoice_number),
+    CONSTRAINT uq_bills_appointment UNIQUE (appointment_id),
+    CONSTRAINT chk_bills_consultation_fee CHECK (consultation_fee >= 0),
+    CONSTRAINT chk_bills_total CHECK (total_amount >= 0),
+    INDEX ix_bills_patient_created (patient_id, created_at),
+    INDEX ix_bills_doctor_created (doctor_id, created_at),
+    INDEX ix_bills_status_created (payment_status, created_at)
+) ENGINE=InnoDB DEFAULT CHARACTER SET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

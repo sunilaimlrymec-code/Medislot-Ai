@@ -1,0 +1,53 @@
+spring:
+  application:
+    name: doctor-service
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  cloud:
+    openfeign:
+      client:
+        config:
+          patientIdentity:
+            connectTimeout: 1500
+            readTimeout: 3000
+          schedulePublication:
+            connectTimeout: 1500
+            readTimeout: 5000
+  datasource:
+    url: ${DOCTOR_DB_URL}
+    username: ${DOCTOR_DB_USERNAME}
+    password: ${DOCTOR_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 5000
+      validation-timeout: 2000
+      data-source-properties:
+        connectTimeout: 5000
+        socketTimeout: 30000
+        connectionTimeZone: UTC
+        forceConnectionTimeZoneToSession: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: false
+    clean-disabled: true
+
+server:
+  port: 8082
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: false

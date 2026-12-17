@@ -1,0 +1,58 @@
+spring:
+  autoconfigure:
+    # The optional retrieval adapter shares AssistantModel's Gemini Developer API client.
+    exclude:
+      - org.springframework.ai.model.google.genai.autoconfigure.embedding.GoogleGenAiEmbeddingConnectionAutoConfiguration
+      - org.springframework.ai.model.google.genai.autoconfigure.embedding.GoogleGenAiTextEmbeddingAutoConfiguration
+  application:
+    name: ai-assistant-service
+  cloud:
+    openfeign:
+      client:
+        config:
+          patientSession:
+            connectTimeout: 1000
+            readTimeout: 2000
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+  ai:
+    model:
+      # AssistantModel supplies the Gemini client with explicit timeouts and retries.
+      chat: none
+      embedding: none
+    mcp:
+      client:
+        enabled: false # This service creates its own authenticated client for each turn.
+        annotation-scanner:
+          enabled: false
+    chat:
+      client:
+        observations:
+          log-prompt: false
+          log-completion: false
+
+medislot:
+  assistant:
+    mcp-uri: ${MCP_SERVER_URL:http://127.0.0.1:8085/mcp}
+  rag:
+    enabled: ${MEDISLOT_RAG_ENABLED:false}
+    collection: ${MEDISLOT_RAG_COLLECTION:medislot_knowledge_base}
+    chunk-chars: ${RAG_CHUNK_CHARS:800}
+    top-k: ${RAG_TOP_K:3}
+    threshold: ${RAG_THRESHOLD:0.4}
+
+server:
+  port: 8086
+  address: ${ASSISTANT_BIND_ADDRESS:127.0.0.1}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: false
